@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@source "./src/**/*.{rs,html,css}";
+
+@theme {
+  --font-sans: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  --font-serif: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+  --color-nord-red-50: #f5eff0;
+  --color-nord-red-100: #f7bac0;
+  --color-nord-red-200: #f28c96;
+  --color-nord-red-300: #ed5e6c;
+  --color-nord-red-400: #e83042;
+  --color-nord-red-500: #cf1729;
+  --color-nord-red-600: #a11220;
+  --color-nord-red-700: #730d17;
+  --color-nord-red-800: #45080e;
+  --color-nord-red-900: #170305;
+
+  --color-nord-yellow-50: #f5f3ef;
+  --color-nord-yellow-100: #f5e2bc;
+  --color-nord-yellow-200: #eecf90;
+  --color-nord-yellow-300: #e8bc64;
+  --color-nord-yellow-400: #e1a937;
+  --color-nord-yellow-500: #c88f1e;
+  --color-nord-yellow-600: #9b6f17;
+  --color-nord-yellow-700: #6f4f11;
+  --color-nord-yellow-800: #43300a;
+  --color-nord-yellow-900: #161003;
+
+  --color-nord-bg-50: #f1f2f3;
+  --color-nord-bg-100: #cfd6e3;
+  --color-nord-bg-200: #afbad0;
+  --color-nord-bg-300: #8f9fbd;
+  --color-nord-bg-400: #6e83aa;
+  --color-nord-bg-500: #556a91;
+  --color-nord-bg-600: #425270;
+  --color-nord-bg-700: #2f3b50;
+  --color-nord-bg-800: #1c2330;
+  --color-nord-bg-900: #090c10;
+
+  --color-primary-50: #f6f8f9;
+  --color-primary-100: #edf1f3;
+  --color-primary-200: #d4dfe2;
+  --color-primary-300: #b3ced6;
+  --color-primary-400: #83bdce;
+  --color-primary-500: #5aa8be;
+  --color-primary-600: #418ea5;
+  --color-primary-700: #357587;
+  --color-primary-800: #275563;
+  --color-primary-900: #203d46;
+  --color-primary-950: #13252a;
+}

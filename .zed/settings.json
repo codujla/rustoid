@@ -1,0 +1,34 @@
+{
+  "languages": {
+    "CSS": {
+      "language_servers": [
+        "tailwindcss-intellisense-css",
+        "!vscode-css-language-server"
+      ]
+    },
+    "Rust": {
+      "language_servers": [
+        "tailwindcss-language-server",
+        "rust-analyzer"
+      ],
+      "format_on_save": "on",
+      "formatter": [
+        { "language_server": { "name": "rust-analyzer" } },
+        { "external": { "command": "dx", "arguments": ["fmt", "-f", "-"] } },
+      ],
+    },
+  },
+  "lsp": {
+    "tailwindcss-language-server": {
+      "settings": {
+        "experimental": {
+          "classRegex": ["class: \"(.*)\""],
+        },
+        "emmetCompletions": false,
+        "includedLanguages": {
+          "rust": "html"
+        }
+      }
+    }
+  }
+}

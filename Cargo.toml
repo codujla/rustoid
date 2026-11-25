@@ -1,0 +1,28 @@
+[package]
+name = "rustoid"
+version = "0.1.0"
+authors = ["pimpest <82343504+pimpest@users.noreply.github.com>"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+dioxus = { version = "0.7.1", features = ["router", "fullstack"] }
+dioxus-free-icons = { version = "0.10.0", features = ["bootstrap"] }
+gloo-render = "0.3.1"
+tokio = { version = "1.54.1", features = ["sync"] }
+tracing = "0.1.44"
+wasm-bindgen = { version = "0.2.130" }
+web-sys = { version = "0.3.107", features = [
+  "CanvasRenderingContext2d",
+  "HtmlCanvasElement",
+  "HtmlImageElement",
+  "ImageBitmap",
+  "ImageBitmapOptions",
+  "ResizeQuality",
+] }
+
+[features]
+default = ["web"]
+web = ["dioxus/web"]
+server = ["dioxus/server"]
