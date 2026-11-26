@@ -163,7 +163,6 @@ pub fn Viewport() -> Element {
         let map_state = &mut map_state.write();
         let (x, y) = e.element_coordinates().to_tuple();
         if let Some(target) = map_state.drag_target {
-            let (x, y) = e.element_coordinates().to_tuple();
             let (x0, y0) = map_state.prev_coords;
             map_state.prev_coords = (x, y);
             match target {
@@ -171,6 +170,7 @@ pub fn Viewport() -> Element {
                     map_state.mat.offset_x += x - x0;
                     map_state.mat.offset_y += y - y0;
                 }
+                _ => todo!("Create the other drag targets"),
             };
             r.notify_one();
         }

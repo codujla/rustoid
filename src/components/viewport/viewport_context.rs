@@ -14,6 +14,9 @@ pub struct Transform {
 #[derive(Debug, Clone, Copy)]
 pub enum DragTarget {
     Map,
+    Pan(usize),
+    Select(usize),
+    Tool(usize),
 }
 
 #[derive(Default, Debug, Clone)]
