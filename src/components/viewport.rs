@@ -114,7 +114,7 @@ pub fn Viewport() -> Element {
 
         let ratio = WHEEL_RATIO.powf(-delta_y);
 
-        if (ratio > 1.0) && map_state.mat.scale > 2.0 {
+        if (ratio > 1.0) && map_state.mat.scale > 4.0 {
             return;
         } else if (ratio < 1.0) && map_state.mat.scale < 0.5 {
             return;
