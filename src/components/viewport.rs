@@ -27,6 +27,15 @@ pub fn Viewport() -> Element {
     let redraw = use_hook(|| Rc::new(Notify::new()));
     let mut canvas = use_signal(Option::<(HtmlCanvasElement, Ctx)>::default);
     let mut map_state = use_signal(ViewportContext::default);
+    let mut mouse_position: Signal<Option<(f64, f64)>> = use_signal(|| None);
+    let position_text = use_memo(move || {
+        if let Some((x, y)) = mouse_position.read().clone() {
+            format!("Mouse position {} : {}", x.round(), y.round())
+        } else {
+            "Mouse position -- : --".to_owned()
+        }
+    });
+
     let r = redraw.clone();
     use_future(move || {
         let redraw = r.clone();
@@ -146,11 +155,13 @@ pub fn Viewport() -> Element {
     let onmouseleave = move |_| {
         let map_state = &mut map_state.write();
         map_state.drag_target = None;
+        mouse_position.set(None);
     };
 
     let r = redraw.clone();
     let onmousemove = move |e: MouseEvent| {
         let map_state = &mut map_state.write();
+        let (x, y) = e.element_coordinates().to_tuple();
         if let Some(target) = map_state.drag_target {
             let (x, y) = e.element_coordinates().to_tuple();
             let (x0, y0) = map_state.prev_coords;
@@ -163,20 +174,25 @@ pub fn Viewport() -> Element {
             };
             r.notify_one();
         }
+        mouse_position.set(Some(map_state.to_world(x, y)));
     };
 
     rsx! {
-        div { class: "relative w-full h-full min-w-0 min-h-0",
-            canvas {
-                class: "absolute inset-0 block w-full h-full",
-                onmount,
-                onresize,
-                onwheel,
-                onmousedown,
-                onmouseup,
-                onmouseleave,
-                onmousemove,
+        div { class: "flex flex-col w-full h-full min-w-0 min-h-0",
+            // Takes all space left over after the h1; min-h-0 lets it shrink below content size
+            div { class: "relative flex-1 min-h-0",
+                canvas {
+                    class: "absolute inset-0 block w-full h-full",
+                    onmount,
+                    onresize,
+                    onwheel,
+                    onmousedown,
+                    onmouseup,
+                    onmouseleave,
+                    onmousemove,
+                }
             }
+            h1 { class: "shrink-0 mx-3 my-0.5", "{position_text}" }
         }
     }
 }

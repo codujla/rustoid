@@ -51,4 +51,12 @@ impl ViewportContext {
         let pad_y = f64::max((height - H * self.get_scale()) / 2.0, PADDING / 2.0);
         (pad_x, pad_y)
     }
+
+    pub fn to_world(&self, x: f64, y: f64) -> (f64, f64) {
+        let scale = self.get_scale();
+        (
+            (x - self.mat.offset_x) / scale,
+            H - (y - self.mat.offset_y) / scale,
+        )
+    }
 }
